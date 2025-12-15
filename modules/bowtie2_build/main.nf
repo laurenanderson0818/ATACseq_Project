@@ -9,17 +9,12 @@ process BOWTIE2_BUILD {
     path(genome)
 
     output:
-    path('bowtie2_index'), emit: index
-    val genome.name, emit: name
+    path("*.bt2*"), emit: index
+    val("${genome.baseName}"), emit: name
 
     script:
     """
-    mkdir bowtie2_index
-    bowtie2-build --threads $task.cpus $genome bowtie2_index/${genome.name}
+    bowtie2-build --threads $task.cpus ${genome} ${genome.baseName}
     """
-
-    stub:
-    """
-    mkdir bowtie2_index
-    """
+    
 }

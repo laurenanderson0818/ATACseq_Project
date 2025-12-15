@@ -6,18 +6,18 @@ process FINDPEAKS {
     publishDir params.outdir, mode: 'copy'
 
     input:
-    tuple val(rep), path(ip_tagdir), path(control_tagdir)
+    tuple val(sample_id), path(tagdir)
 
     output:
-    tuple val(rep), path("${rep}.peaks.txt"), emit: peaks
+    tuple val(sample_id), path("${sample_id}.peaks.txt"), emit: peaks
 
     script:
     """
-    findPeaks ${ip_tagdir} -style factor -i ${control_tagdir} -o ${rep}.peaks.txt
+    findPeaks ${tagdir} -style factor -o ${sample_id}.peaks.txt
     """
 
     stub:
     """
-    touch ${rep}.peaks.txt
+    touch ${sample_id}.peaks.txt
     """
 }

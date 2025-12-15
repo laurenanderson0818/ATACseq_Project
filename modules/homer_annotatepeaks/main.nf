@@ -7,15 +7,13 @@ process ANNOTATE {
 
     input:
     tuple val(sample_id), path(peaks_bed)
-    path gtf
-    path genome
 
     output:
-    tuple val(sample_id), path("annotated_peaks.txt"), emit: annotated
+    tuple val(sample_id), path("${sample_id}annotated_peaks.txt"), emit: annotated
 
     script:
     """
-    annotatePeaks.pl ${peaks_bed} ${genome} -gtf ${gtf} > annotated_peaks.txt
+    annotatePeaks.pl ${peaks_bed} ${params.genome} -gtf ${params.gtf} > ${sample_id}annotated_peaks.txt
     """
 
     stub:
