@@ -6,6 +6,11 @@ channels:
 dependencies:
 - ipykernel=6.29.5
 - pandas
+- numpy
 - python=3.10
 - matplotlib
 - seaborn
+- scipy
+- pysam
+- pyBigWig
+- IPython.display

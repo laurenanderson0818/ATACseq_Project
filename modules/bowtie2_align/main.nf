@@ -6,8 +6,8 @@ process BOWTIE2_ALIGN {
     publishDir params.outdir, mode: 'copy'
 
     input:
-    tuple val(sample_id), path(trimmed_reads)
-    path bt2
+    tuple val(sample_id), path(reads)
+    path index
     val name
 
     output:
@@ -15,7 +15,7 @@ process BOWTIE2_ALIGN {
 
     script:
     """
-    bowtie2 -p $task.cpus -x $bt2/$name -U ${trimmed_reads} | samtools view -bS - > ${sample_id}.bam
+    bowtie2 --very-sensitive -p $task.cpus -x $name -U ${reads} | samtools view -bS - > ${sample_id}.bam
     """
 
     stub:

@@ -6,15 +6,14 @@ process FIND_MOTIFS_GENOME {
     publishDir params.outdir, mode: 'copy'
 
     input:
-    tuple val(sample_id), path(filtered_peaks)
-    path genome
+    tuple val(sample_id), path(peaks_bed)
 
     output:
     tuple val(sample_id), path("motifs"), emit: motifs
 
     script:
     """
-    findMotifsGenome.pl ${filtered_peaks} ${genome} motifs -size given
+    findMotifsGenome.pl ${peaks_bed} ${params.genome} motifs -size given
     """
 
     stub:
