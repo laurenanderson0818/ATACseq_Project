@@ -1,0 +1,11 @@
+name: project4_atacseq
+channels:
+- conda-forge
+- bioconda
+
+dependencies:
+- ipykernel=6.29.5
+- pandas
+- python=3.10
+- matplotlib
+- seaborn
