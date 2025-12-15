@@ -1,0 +1,76 @@
+```{r}
+library(DiffBind)
+library(rtracklayer)
+```
+
+```{r}
+cdc1_samples <- dba(sampleSheet="/projectnb/bf528/students/lander18/final-project-template-laurenanderson0818/results/diffbind.csv")
+cdc1_samples <- dba(cdc1_samples, mask=cdc1_samples$masks$cDC1)
+
+cdc1_samples <- dba.count(cdc1_samples)
+
+cdc1_samples <- dba.contrast(cdc1_samples, categories=DBA_CONDITION, minMembers=2)
+
+cdc1_samples <- dba.analyze(cdc1_samples, method=DBA_DESEQ2)
+
+cdc1_report <- dba.report(cdc1_samples, th=0.01, bUsePval=TRUE)
+cdc1_df <- as.data.frame(cdc1_report)
+
+print(paste("cDC1 DARs:", nrow(cdc1_df)))
+```
+
+```{r}
+cdc2_samples <- dba(sampleSheet="/projectnb/bf528/students/lander18/final-project-template-laurenanderson0818/results/diffbind.csv")
+cdc2_samples <- dba(cdc2_samples, mask=cdc2_samples$masks$cDC2)
+
+cdc2_samples <- dba.count(cdc2_samples)
+
+cdc2_samples <- dba.contrast(cdc2_samples, categories=DBA_CONDITION, minMembers=2)
+
+cdc2_samples <- dba.analyze(cdc2_samples, method=DBA_DESEQ2)
+
+cdc2_report <- dba.report(cdc2_samples, th=0.01, bUsePval=TRUE)
+cdc2_df <- as.data.frame(cdc2_report)
+
+print(paste("cDC2 DARs:", nrow(cdc2_df)))
+```
+
+```{r}
+cdc1_gain <- cdc1_df[cdc1_df$Fold > 0, ]
+cdc1_loss <- cdc1_df[cdc1_df$Fold < 0, ]
+cdc2_gain <- cdc2_df[cdc2_df$Fold > 0, ]
+cdc2_loss <- cdc2_df[cdc2_df$Fold < 0, ]
+
+print(paste("cDC1 - Gain:", nrow(cdc1_gain), "Loss:", nrow(cdc1_loss)))
+print(paste("cDC2 - Gain:", nrow(cdc2_gain), "Loss:", nrow(cdc2_loss)))
+
+write.table(cdc1_gain[,1:3], "cDC1_gain_peaks.bed", sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE)
+write.table(cdc1_loss[,1:3], "cDC1_loss_peaks.bed", sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE)
+write.table(cdc2_gain[,1:3], "cDC2_gain_peaks.bed", sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE)
+write.table(cdc2_loss[,1:3], "cDC2_loss_peaks.bed", sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE)
+```
+
+```{r}
+cdc1_report <- dba.report(cdc1_samples, th=1)
+cdc1_df <- as.data.frame(cdc1_report)
+
+write.csv(cdc1_df, "cDC1_WT_vs_KO_all_peaks.csv", row.names=FALSE)
+
+cdc2_report <- dba.report(cdc2_samples, th=1)
+cdc2_df <- as.data.frame(cdc2_report)
+
+write.csv(cdc2_df, "cDC2_WT_vs_KO_all_peaks.csv", row.names=FALSE)
+
+print(paste("cDC1 total peaks:", nrow(cdc1_df)))
+print(paste("cDC2 total peaks:", nrow(cdc2_df)))
+```
+
+```{r}
+write.table(cdc1_df[,c('seqnames', 'start', 'end')], 
+            "cDC1_all_peaks.bed", 
+            sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE)
+
+write.table(cdc2_df[,c('seqnames', 'start', 'end')], 
+            "cDC2_all_peaks.bed", 
+            sep="\t", quote=FALSE, row.names=FALSE, col.names=FALSE)
+```
