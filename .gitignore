@@ -8,3 +8,5 @@ refs/
 *.img
 envs/
 ncbi_dataset/
+fastq/
+sra/
