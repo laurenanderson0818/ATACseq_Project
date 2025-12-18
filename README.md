@@ -1,4 +1,4 @@
-#### Description
+#### Project Description
 Developed and implemented a full bioinformatics pipeline for a real-world dataset, focusing on the principles of reproducibility and portability. The publication with this data focused on chromatin accessibility as assayed by ATAC-seq. This project generated an end-to-end pipeline to replicate the experiment and recreated some of their key figures.
 
 
